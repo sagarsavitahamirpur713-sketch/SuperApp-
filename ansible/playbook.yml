@@ -1,0 +1,23 @@
+- name: Configure SuperX server (Docker + k3s + node exporter)
+  hosts: superx
+  become: true
+  tasks:
+    - name: Update apt cache
+      apt: { update_cache: yes, cache_valid_time: 3600 }
+
+    - name: Install Docker and base tools
+      apt:
+        name: [docker.io, curl, prometheus-node-exporter]
+        state: present
+
+    - name: Enable Docker and node exporter
+      service: { name: "{{ item }}", state: started, enabled: yes }
+      loop: [docker, prometheus-node-exporter]
+
+    - name: Install k3s (lightweight Kubernetes)
+      shell: curl -sfL https://get.k3s.io | sh -
+      args: { creates: /usr/local/bin/k3s }
+
+    - name: Let ubuntu user run kubectl
+      shell: chmod 644 /etc/rancher/k3s/k3s.yaml
+      changed_when: false
