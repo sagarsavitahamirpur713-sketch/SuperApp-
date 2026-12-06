@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperX — One App. Every Service. Zero Switching.</title>
+    
+    <!-- Premium Icons & Typography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">X</div>
+                <div class="brand-name">SuperX</div>
+            </div>
+            
+            <nav class="nav-menu">
+                <li class="nav-item active" data-view="dashboard">
+                    <a href="#"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+                </li>
+                <li class="nav-item" data-view="smartswitch">
+                    <a href="#"><i class="fa-solid fa-wand-magic-sparkles"></i><span>SmartSwitch AI</span></a>
+                </li>
+                <li class="nav-item" data-view="food">
+                    <a href="#"><i class="fa-solid fa-burger"></i><span>Food & Blink</span></a>
+                </li>
+                <li class="nav-item" data-view="cab">
+                    <a href="#"><i class="fa-solid fa-taxi"></i><span>Travel & Cabs</span></a>
+                </li>
+                <li class="nav-item" data-view="shopping">
+                    <a href="#"><i class="fa-solid fa-bag-shopping"></i><span>Shopping</span></a>
+                </li>
+                <li class="nav-item" data-view="education">
+                    <a href="#"><i class="fa-solid fa-graduation-cap"></i><span>Edu & Careers</span></a>
+                </li>
+                <li class="nav-item" data-view="stay">
+                    <a href="#"><i class="fa-solid fa-hotel"></i><span>Stay & Rent</span></a>
+                </li>
+                <li class="nav-item" data-view="wallet">
+                    <a href="#"><i class="fa-solid fa-wallet"></i><span>SuperX Wallet</span></a>
+                </li>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="team-badge">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=100&q=80" alt="LPU Hackathon Logo">
+                    <div class="team-info">
+                        <p>Team Hackers</p>
+                        <p>Debug Ninjas</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-workspace">
+            
+            <!-- Global Dashboard Header -->
+            <header class="header">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" class="search-input" id="global-search" placeholder="Search dinner, cab to airport, buy sneakers...">
+                </div>
+                
+                <div class="header-actions">
+                    <div class="wallet-badge-widget" id="header-wallet-btn">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span class="wallet-value" id="wallet-balance-display">₹5,000.00</span>
+                    </div>
+                    
+                    <div class="user-profile">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User Profile" class="profile-avatar">
+                        <span class="profile-name">Rahul Sharma</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ================= DASHBOARD VIEW ================= -->
+            <section id="view-dashboard" class="view-panel active">
+                <div class="hero-section">
+                    <div class="hero-text">
+                        <div class="smart-ai-badge">
+                            <i class="fa-solid fa-stars"></i> SmartSwitch AI Enabled
+                        </div>
+                        <h1>Welcome to India's First Real Super App</h1>
+                        <p>Centralize your logins, compare prices instantly, and transact across 15+ services using the SmartSwitch engine and the Unified SuperX Wallet. One Experience, Zero Switching.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card-glass span-8">
+                        <h3 style="margin-bottom: 20px;"><i class="fa-solid fa-layer-group" style="color: var(--secondary); margin-right: 10px;"></i> Consolidated Core Services</h3>
+                        <div class="launcher-grid">
+                            <div class="launcher-button food" data-launch="food">
+                                <div class="launcher-icon"><i class="fa-solid fa-burger"></i></div>
+                                <div class="launcher-title">Food & Grocery</div>
+                                <span style="font-size: 11px; color: var(--text-muted);">Swiggy, Zomato, Blinkit</span>
+                            </div>
+                            <div class="launcher-button cab" data-launch="cab">
+                                <div class="launcher-icon"><i class="fa-solid fa-taxi"></i></div>
+                                <div class="launcher-title">Travel & Cabs</div>
+                                <span style="font-size: 11px; color: var(--text-muted);">Ola, Uber, Rapido</span>
+                            </div>
+                            <div class="launcher-button shopping" data-launch="shopping">
+                                <div class="launcher-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                                <div class="launcher-title">Shopping</div>
+                                <span style="font-size: 11px; color: var(--text-muted);">Amazon, Flipkart, Myntra</span>
+                            </div>
+                            <div class="launcher-button education" data-launch="education">
+                                <div class="launcher-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div class="launcher-title">Edu & Careers</div>
+                                <span style="font-size: 11px; color: var(--text-muted);">Unstop, Coursera</span>
+                            </div>
+                            <div class="launcher-button stay" data-launch="stay">
+                                <div class="launcher-icon"><i class="fa-solid fa-hotel"></i></div>
+                                <div class="launcher-title">Stay & Rent</div>
+                                <span style="font-size: 11px; color: var(--text-muted);">OYO, NoBroker, PG Book</span>
+                            </div>
+                            <div class="launcher-button wallet" data-launch="wallet">
+                                <div class="launcher-icon"><i class="fa-solid fa-wallet"></i></div>
+                                <div class="launcher-title">Unified Wallet</div>
+                                <span style="font-size: 11px; color: var(--text-muted);">Biometric checkout</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-glass span-4">
+                        <h3 style="margin-bottom: 20px;"><i class="fa-solid fa-bolt" style="color: var(--warning); margin-right: 10px;"></i> SmartSwitch Tips</h3>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: var(--radius-md); border-left: 3px solid var(--secondary);">
+                                <h4 style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Compare Dinner Options</h4>
+                                <p style="font-size: 11px; color: var(--text-muted);">Type "dinner" or click the search card to view Swiggy, Zomato, and Blinkit side-by-side.</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: var(--radius-md); border-left: 3px solid var(--primary);">
+                                <h4 style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Save on Cabs</h4>
+                                <p style="font-size: 11px; color: var(--text-muted);">SmartSwitch tracks cab prices across Ola, Uber, and Rapido, saving up to ₹150 per trip.</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: var(--radius-md); border-left: 3px solid var(--accent);">
+                                <h4 style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">One Wallet, All Apps</h4>
+                                <p style="font-size: 11px; color: var(--text-muted);">No need to load money in multiple wallets. Maintain a single account balance for all orders.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SMARTSWITCH AI VIEW ================= -->
+            <section id="view-smartswitch" class="view-panel">
+                <div class="smartswitch-dashboard">
+                    <div class="smartswitch-header">
+                        <div class="smart-ai-badge">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI Recommendation Engine
+                        </div>
+                        <h2>SmartSwitch Core Engine</h2>
+                        <p style="color: var(--text-muted); margin-top: 8px;">Compare rates, delivery speeds, ratings, and features across multiple platforms side-by-side.</p>
+                        
+                        <div class="smart-pills">
+                            <span class="pill active" data-search="dinner">🍔 Dinner Food</span>
+                            <span class="pill" data-search="cab">🚕 Cab to LPU</span>
+                            <span class="pill" data-search="shoes">👟 Shop Sneakers</span>
+                            <span class="pill" data-search="python">🐍 Learn Python</span>
+                            <span class="pill" data-search="hotel">🏨 PG/Hotel Stay</span>
+                        </div>
+                    </div>
+
+                    <!-- Side-by-side Comparisons -->
+                    <div class="comparison-layout" id="smartswitch-comparison-grid">
+                        <!-- Filled Dynamically by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= FOOD MODULE VIEW ================= -->
+            <section id="view-food" class="view-panel">
+                <div style="margin-bottom: 28px;">
+                    <h2>🍔 Hybrid Food & Grocery Hub</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Zomato, Swiggy, and Blinkit catalog integrated directly into your feed.</p>
+                </div>
+
+                <div class="food-layout">
+                    <div class="card-glass" style="padding: 16px;">
+                        <h4 style="margin-bottom: 16px; font-size: 14px;">Categories</h4>
+                        <ul class="food-category-list">
+                            <li class="food-category-item active" data-category="all">All Foods</li>
+                            <li class="food-category-item" data-category="biryani">Biryani & Bowls</li>
+                            <li class="food-category-item" data-category="burgers">Burgers & Fries</li>
+                            <li class="food-category-item" data-category="pizza">Pizza</li>
+                            <li class="food-category-item" data-category="grocery">Blinkit Groceries</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="dishes-grid" id="food-items-grid">
+                            <!-- Filled Dynamically by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="card-glass cart-card">
+                        <h3><i class="fa-solid fa-basket-shopping" style="color: #ef4444; margin-right: 10px;"></i> Order Basket</h3>
+                        
+                        <div id="cart-container-empty" style="text-align: center; padding: 40px 0; color: var(--text-muted);">
+                            <i class="fa-solid fa-face-smile" style="font-size: 32px; margin-bottom: 12px; display: block;"></i>
+                            Your basket is empty
+                        </div>
+
+                        <div id="cart-container-active" style="display: none;">
+                            <div class="cart-items" id="cart-items-list">
+                                <!-- Cart Items Dynamically -->
+                            </div>
+                            
+                            <div class="checkout-summary">
+                                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                    <span style="color: var(--text-muted);">Subtotal</span>
+                                    <span id="cart-subtotal">₹0.00</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                    <span style="color: var(--text-muted);">SuperX AI Coupon</span>
+                                    <span style="color: var(--accent);">-₹30.00</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                                    <span style="color: var(--text-muted);">Delivery (Free)</span>
+                                    <span>₹0.00</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; border-top: 1px solid var(--border-light); padding-top: 10px; margin-top: 10px;">
+                                    <span>Total Payable</span>
+                                    <span id="cart-total" style="color: var(--secondary);">₹0.00</span>
+                                </div>
+                            </div>
+
+                            <button class="btn-book" style="background: linear-gradient(135deg, #ef4444, #f87171); color: white;" id="btn-food-checkout">
+                                <i class="fa-solid fa-lock" style="margin-right: 8px;"></i> Checkout via SuperX Wallet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= CAB MODULE VIEW ================= -->
+            <section id="view-cab" class="view-panel">
+                <div style="margin-bottom: 28px;">
+                    <h2>🚕 Unified Travel & Cab Console</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Ola + Uber + Rapido side-by-side coordinates, prices, and live travel route.</p>
+                </div>
+
+                <div class="travel-container">
+                    <div class="card-glass map-card">
+                        <!-- Dynamic Vector Map using SVG -->
+                        <svg class="map-svg-element" id="vector-map" viewBox="0 0 800 520">
+                            <!-- Streets Grid -->
+                            <rect width="800" height="520" fill="#0b0f19" />
+                            <path d="M 0,100 L 800,100 M 0,260 L 800,260 M 0,420 L 800,420 M 150,0 L 150,520 M 400,0 L 400,520 M 650,0 L 650,520" stroke="#161c2e" stroke-width="12" fill="none" />
+                            <path d="M 0,100 L 800,100 M 0,260 L 800,260 M 0,420 L 800,420 M 150,0 L 150,520 M 400,0 L 400,520 M 650,0 L 650,520" stroke="#1f293d" stroke-dasharray="8 8" stroke-width="2" fill="none" />
+                            
+                            <!-- Green park area -->
+                            <rect x="180" y="130" width="190" height="100" rx="10" fill="#132b21" stroke="#16432b" stroke-width="1" opacity="0.6"/>
+                            <text x="275" y="185" fill="#10b981" font-size="12" font-family="var(--font-heading)" font-weight="600" text-anchor="middle" opacity="0.6">Green Park Sector 4</text>
+                            
+                            <!-- Hackathon Hub Sector -->
+                            <rect x="430" y="300" width="190" height="90" rx="10" fill="#1e1b4b" stroke="#3730a3" stroke-width="1" opacity="0.6"/>
+                            <text x="525" y="350" fill="#a78bfa" font-size="12" font-family="var(--font-heading)" font-weight="600" text-anchor="middle" opacity="0.6">LPU Incubation Center</text>
+
+                            <!-- Route Line Dynamic -->
+                            <path id="route-path" d="" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="8 6" style="display: none; animation: routePulse 1.5s infinite linear;" />
+                            
+                            <!-- Animated Map markers -->
+                            <!-- User Marker -->
+                            <g id="marker-user" transform="translate(150, 260)" style="display: none;">
+                                <circle r="22" fill="rgba(6, 182, 212, 0.15)" stroke="var(--secondary)" stroke-width="1" />
+                                <circle r="8" fill="var(--secondary)" stroke="#fff" stroke-width="2" />
+                            </g>
+                            <!-- Destination Marker -->
+                            <g id="marker-dest" transform="translate(400, 420)" style="display: none;">
+                                <circle r="22" fill="rgba(99, 102, 241, 0.15)" stroke="var(--primary)" stroke-width="1" />
+                                <polygon points="0,-10 8,6 -8,6" fill="var(--primary)" />
+                            </g>
+
+                            <!-- Simulated Crawling Cars -->
+                            <g id="cab-car-1" transform="translate(150, 90)">
+                                <rect x="-8" y="-4" width="16" height="8" rx="2" fill="#eab308" />
+                                <circle cx="-4" cy="-5" r="2" fill="#000" />
+                                <circle cx="4" cy="-5" r="2" fill="#000" />
+                                <circle cx="-4" cy="5" r="2" fill="#000" />
+                                <circle cx="4" cy="5" r="2" fill="#000" />
+                            </g>
+                            <g id="cab-car-2" transform="translate(650, 260)">
+                                <rect x="-8" y="-4" width="16" height="8" rx="2" fill="#ef4444" />
+                                <circle cx="-4" cy="-5" r="2" fill="#000" />
+                                <circle cx="4" cy="-5" r="2" fill="#000" />
+                                <circle cx="-4" cy="5" r="2" fill="#000" />
+                                <circle cx="4" cy="5" r="2" fill="#000" />
+                            </g>
+                            <g id="cab-car-active" transform="translate(150, 260)" style="display: none;">
+                                <rect x="-10" y="-5" width="20" height="10" rx="3" fill="var(--secondary)" />
+                                <rect x="2" y="-3" width="6" height="6" fill="#fff" opacity="0.8" />
+                                <circle cx="-5" cy="-6" r="2.5" fill="#000" />
+                                <circle cx="5" cy="-6" r="2.5" fill="#000" />
+                                <circle cx="-5" cy="6" r="2.5" fill="#000" />
+                                <circle cx="5" cy="6" r="2.5" fill="#000" />
+                            </g>
+                        </svg>
+
+                        <!-- Cab Tracking Overlay Splash -->
+                        <div class="tracking-overlay" id="cab-tracking-overlay">
+                            <div class="tracking-animation">
+                                <div class="road-line"></div>
+                                <div class="tracking-car">
+                                    <svg viewBox="0 0 60 30" width="60" height="30">
+                                        <rect x="5" y="5" width="50" height="20" rx="6" fill="var(--secondary)" />
+                                        <rect x="35" y="8" width="12" height="14" fill="#000" rx="2"/>
+                                        <circle cx="18" cy="27" r="5" fill="#fff" stroke="#000" stroke-width="2"/>
+                                        <circle cx="42" cy="27" r="5" fill="#fff" stroke="#000" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 style="margin-top: 20px; color: white;" id="tracking-status-title">Searching for Rapido Captain...</h3>
+                            <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;" id="tracking-status-subtitle">Connecting with nearby drivers</p>
+                            
+                            <button class="btn-action-wallet" id="btn-cancel-ride" style="margin-top: 24px; padding: 10px 24px;">Cancel Request</button>
+                        </div>
+                    </div>
+
+                    <div class="card-glass">
+                        <h3 style="margin-bottom: 16px;"><i class="fa-solid fa-location-dot" style="color: var(--secondary); margin-right: 10px;"></i> Book a Ride</h3>
+                        
+                        <div class="cab-form">
+                            <div class="location-input-group pickup">
+                                <i class="fa-solid fa-circle-dot"></i>
+                                <input type="text" class="location-input" id="cab-pickup-input" placeholder="Pickup Location (e.g. Hostels)" value="Sector 4 Green Park">
+                            </div>
+                            <div class="location-input-group drop">
+                                <i class="fa-solid fa-location-pin"></i>
+                                <input type="text" class="location-input" id="cab-drop-input" placeholder="Enter Drop Destination" value="LPU Incubation Center">
+                            </div>
+                            
+                            <button class="btn-book" style="background: linear-gradient(135deg, var(--secondary), #0891b2); color: var(--bg-dark);" id="btn-search-cabs">
+                                Compare Cab Rates
+                            </button>
+                        </div>
+
+                        <div style="margin-top: 24px;">
+                            <h4 style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;" id="cab-results-header">Available Cabs</h4>
+                            
+                            <div class="ride-comparison-table" id="cabs-list-container">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+
+                        <button class="btn-book" style="margin-top: 20px; display: none;" id="btn-book-ride-confirm">
+                            Confirm Booking
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SHOPPING VIEW ================= -->
+            <section id="view-shopping" class="view-panel">
+                <div style="margin-bottom: 28px;">
+                    <h2>🛒 Smart Shopping Catalog</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Browse and compare price tags between Amazon, Flipkart, and Myntra side-by-side.</p>
+                </div>
+
+                <div class="shopping-grid" id="shopping-grid-items">
+                    <!-- Dynamic Product Cards filled by JS -->
+                </div>
+            </section>
+
+            <!-- ================= EDUCATION VIEW ================= -->
+            <section id="view-education" class="view-panel">
+                <div style="margin-bottom: 28px;">
+                    <h2>🎓 Unified Learning & Assessment</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Explore courses, challenges, and coding programs from Unstop and Coursera.</p>
+                </div>
+
+                <div class="edu-grid" id="edu-grid-items">
+                    <!-- Filled dynamically by JavaScript -->
+                </div>
+            </section>
+
+            <!-- ================= STAY VIEW ================= -->
+            <section id="view-stay" class="view-panel">
+                <div style="margin-bottom: 28px;">
+                    <h2>🏨 Stay & Long Rent Housing</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Book PG rooms, hotels, or rental flats consolidated via OYO, NoBroker, and PG Booking.</p>
+                </div>
+
+                <div class="stay-filters">
+                    <span class="pill active" data-stay-type="all">All Properties</span>
+                    <span class="pill" data-stay-type="hotel">Hotels (OYO)</span>
+                    <span class="pill" data-stay-type="pg">PGs & Hostels</span>
+                    <span class="pill" data-stay-type="apartment">Flats (NoBroker)</span>
+                </div>
+
+                <div class="stay-grid" id="stay-grid-items">
+                    <!-- Filled dynamically by JS -->
+                </div>
+            </section>
+
+            <!-- ================= WALLET VIEW ================= -->
+            <section id="view-wallet" class="view-panel">
+                <div style="margin-bottom: 28px;">
+                    <h2>💳 Unified Secure Wallet</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Track transactions, load funds, and manage payments across all integrated mini-apps.</p>
+                </div>
+
+                <div class="wallet-grid">
+                    <div class="card-glass wallet-balance-card">
+                        <i class="fa-solid fa-shield-halved" style="color: var(--secondary); font-size: 28px;"></i>
+                        <span style="font-size: 14px; color: var(--text-muted); margin-top: 16px;">SuperX Escrow Safe Balance</span>
+                        <div class="wallet-huge-balance" id="wallet-ledger-balance">₹5,000.00</div>
+                        
+                        <div class="wallet-quick-actions">
+                            <button class="btn-action-wallet" id="btn-wallet-add-fund"><i class="fa-solid fa-plus" style="margin-right: 8px;"></i> Add Funds</button>
+                            <button class="btn-action-wallet" id="btn-wallet-qr"><i class="fa-solid fa-qrcode" style="margin-right: 8px;"></i> Scan QR</button>
+                        </div>
+                    </div>
+
+                    <div class="card-glass">
+                        <h3 style="margin-bottom: 20px;"><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary); margin-right: 10px;"></i> Transaction Ledger</h3>
+                        
+                        <div class="tx-list" id="wallet-transactions-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ================= UNIFIED SLIDE-UP PAYMENT DRAWER ================= -->
+    <div class="drawer-scrim" id="global-drawer-scrim"></div>
+    <div class="action-drawer" id="global-payment-drawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 16px;">
+            <h3>Secure Checkout</h3>
+            <i class="fa-solid fa-xmark" id="btn-close-drawer" style="cursor: pointer; font-size: 20px; color: var(--text-muted);"></i>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <span style="color: var(--text-muted);">Platform / Vendor</span>
+                <span id="drawer-vendor-title" style="font-weight: 700;">Swiggy Food Order</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <span style="color: var(--text-muted);">Product Detail</span>
+                <span id="drawer-item-details" style="color: var(--text-muted); font-size: 13px;">1x Special Hyd Biryani</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 16px;">
+                <span style="color: var(--text-muted);">Payable Amount</span>
+                <span id="drawer-payable-amount" style="font-weight: 800; color: var(--secondary); font-size: 18px;">₹210.00</span>
+            </div>
+            
+            <div class="biometric-scanner-box">
+                <div class="fingerprint-icon" id="biometric-sensor-icon">
+                    <i class="fa-solid fa-fingerprint"></i>
+                </div>
+                <span id="biometric-sensor-status" style="font-size: 13px; color: var(--text-muted);">Tap fingerprint to verify & pay</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Funds Drawer -->
+    <div class="action-drawer" id="add-funds-drawer" style="height: fit-content; max-height: 380px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 16px;">
+            <h3>Load Money into SuperX Wallet</h3>
+            <i class="fa-solid fa-xmark" id="btn-close-funds-drawer" style="cursor: pointer; font-size: 20px; color: var(--text-muted);"></i>
+        </div>
+        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px;">
+            <div>
+                <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 8px;">Amount to Add (₹)</label>
+                <input type="number" class="location-input" id="add-fund-amount-input" value="1000" style="padding-left: 16px;">
+            </div>
+            <button class="btn-book" style="background: linear-gradient(135deg, var(--accent), #10b981); color: var(--bg-dark); font-weight: 700;" id="btn-confirm-add-funds">
+                Add Funds
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= FLOATING TOAST POPUPS ================= -->
+    <div class="toast-success" id="toast-success-banner">
+        <i class="fa-solid fa-circle-check"></i>
+        <div>
+            <div class="toast-title" id="toast-title-text">Payment Successful</div>
+            <div class="toast-body" id="toast-body-text">Deducted ₹210 from wallet</div>
+        </div>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
