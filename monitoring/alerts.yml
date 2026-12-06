@@ -1,0 +1,13 @@
+groups:
+  - name: superx
+    rules:
+      - alert: WebsiteDown
+        expr: probe_success{job="superx-http"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "SuperX website is down" }
+      - alert: HighCPU
+        expr: 100 - (avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "CPU above 80% for 5 minutes" }
