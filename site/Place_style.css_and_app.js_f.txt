@@ -1,0 +1,2 @@
+index.html loads style.css and app.js. They were not uploaded, so copy both files into this folder (site/).
+The Docker build and CI tests fail without them.
