@@ -1,0 +1,73 @@
+name: SuperX CI/CD
+on:
+  push: { branches: [main] }
+  pull_request:
+
+env:
+  IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/superx
+
+jobs:
+  quality-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@v4
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      - name: Snyk scan (code + Dockerfile)
+        uses: snyk/actions/node@master
+        continue-on-error: true
+        env: { SNYK_TOKEN: "${{ secrets.SNYK_TOKEN }}" }
+        with: { args: --severity-threshold=high }
+
+  build-test:
+    runs-on: ubuntu-latest
+    needs: quality-security
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t superx:test .
+      - name: Run container
+        run: docker run -d -p 8080:80 --name superx superx:test
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Selenium tests
+        run: |
+          pip install -r tests/requirements.txt
+          pytest -v tests/
+
+  push-image:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }},${{ env.IMAGE }}:latest
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    needs: push-image
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Kubernetes over SSH
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          echo "$SSH_KEY" > key.pem && chmod 600 key.pem
+          scp -o StrictHostKeyChecking=no -i key.pem -r k8s ubuntu@$HOST:/tmp/
+          ssh -o StrictHostKeyChecking=no -i key.pem ubuntu@$HOST \
+            "sudo k3s kubectl apply -f /tmp/k8s/ && \
+             sudo k3s kubectl set image deployment/superx superx=${{ env.IMAGE }}:${{ github.sha }} && \
+             sudo k3s kubectl rollout status deployment/superx"
