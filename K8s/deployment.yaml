@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: superx, labels: { app: superx } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: superx } }
+  template:
+    metadata: { labels: { app: superx } }
+    spec:
+      containers:
+        - name: superx
+          image: YOUR_DOCKERHUB_USER/superx:latest
+          ports: [{ containerPort: 80 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 80 }, initialDelaySeconds: 3 }
+          livenessProbe:  { httpGet: { path: /healthz, port: 80 }, initialDelaySeconds: 10 }
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits:   { cpu: 200m, memory: 128Mi }
