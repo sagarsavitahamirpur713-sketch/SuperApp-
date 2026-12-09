@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS'
+    }
+
     environment {
         IMAGE_NAME = 'superx'
         CONTAINER_NAME = 'superx-jenkins'
@@ -10,7 +14,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                checkout scm
+                echo 'Code downloaded from GitHub.'
             }
         }
 
@@ -29,7 +33,7 @@ pipeline {
                     if [ -f package.json ]; then
                         npm install
                     else
-                        echo "No package.json found. Skipping npm install."
+                        echo "No package.json found."
                     fi
                 '''
             }
@@ -41,7 +45,7 @@ pipeline {
                     if [ -f package.json ]; then
                         npm run build --if-present
                     else
-                        echo "Static website. No npm build required."
+                        echo "Static website. Build not required."
                     fi
                 '''
             }
@@ -49,42 +53,37 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh '''
-                    docker build -t $IMAGE_NAME:latest .
-                '''
+                sh 'docker build -t superx:latest .'
             }
         }
 
         stage('Docker Deploy') {
             steps {
                 sh '''
-                    docker rm -f $CONTAINER_NAME || true
+                    docker rm -f superx-jenkins || true
 
                     docker run -d \
-                        --name $CONTAINER_NAME \
+                        --name superx-jenkins \
                         -p 8083:80 \
-                        $IMAGE_NAME:latest
+                        superx:latest
                 '''
             }
         }
 
         stage('Verify') {
             steps {
-                sh '''
-                    docker ps
-                    echo "SuperX deployment completed."
-                '''
+                sh 'docker ps'
             }
         }
     }
 
     post {
         success {
-            echo 'SuperX pipeline completed successfully!'
+            echo 'Pipeline completed successfully!'
         }
 
         failure {
-            echo 'SuperX pipeline failed!'
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
